@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enicarthage Robots 8.0 - Organization Team Badge</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #1a1a1a;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .badge {
+    position: relative;
+    width: 4in;
+    height: 6in;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow:
+      0 0 0 2px rgba(220, 30, 50, 0.6),
+      0 0 30px rgba(220, 30, 50, 0.15),
+      0 20px 60px rgba(0, 0, 0, 0.7);
+    background: #0a0a0a;
+  }
+
+  /* ---- Photo split layer (vertical split down the middle) ---- */
+  .photo-left,
+  .photo-right {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-left {
+    background: url('profile_card_main_male.png') center 20% / cover no-repeat;
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+  }
+
+  .photo-right {
+    background: url('profile_card_main_female.png') center 20% / cover no-repeat;
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+  }
+
+  /* Vertical blend seam */
+  .blend-seam {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      transparent 44%,
+      rgba(0, 0, 0, 0.6) 47%,
+      rgba(180, 20, 35, 0.3) 49%,
+      rgba(180, 20, 35, 0.3) 51%,
+      rgba(0, 0, 0, 0.6) 53%,
+      transparent 56%
+    );
+    z-index: 2;
+  }
+
+  /* Thin red vertical accent line at seam */
+  .accent-line {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+  }
+  .accent-line::before {
+    content: '';
+    position: absolute;
+    top: -5%;
+    left: 50%;
+    width: 2px;
+    height: 110%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(220, 30, 50, 0.8) 15%,
+      rgba(220, 30, 50, 0.8) 85%,
+      transparent
+    );
+  }
+
+  /* ---- Dark overlays for text readability ---- */
+  .overlay-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 38%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+    z-index: 4;
+  }
+
+  .overlay-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 38%;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 50%, transparent 100%);
+    z-index: 4;
+  }
+
+  /* ---- Content ---- */
+  .content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 28px;
+  }
+
+  /* Top section */
+  .top-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .org-badge-tag {
+    background: #dc1e32;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 3px;
+    box-shadow: 0 3px 12px rgba(220, 30, 50, 0.35);
+    margin-bottom: 6px;
+  }
+
+  .event-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .event-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .event-title .version {
+    font-size: 28px;
+    font-weight: 600;
+    color: #dc1e32;
+    text-shadow: 0 0 20px rgba(220, 30, 50, 0.4);
+  }
+
+  .edition-tag {
+    margin-top: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* Bottom section */
+  .bottom-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .member-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .member-name-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 500;
+  }
+
+  .member-name-placeholder {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    border-bottom: 2px solid rgba(220, 30, 50, 0.5);
+    padding-bottom: 4px;
+    min-width: 240px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+
+  .member-role {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-top: 2px;
+  }
+
+  .bottom-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .decorative-bar {
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #dc1e32, transparent);
+    border-radius: 2px;
+  }
+
+  .enicar-logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ---- Corner accents ---- */
+  .corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    z-index: 6;
+    opacity: 0.35;
+  }
+  .corner--tl { top: 10px; left: 10px; border-top: 2px solid #dc1e32; border-left: 2px solid #dc1e32; }
+  .corner--tr { top: 10px; right: 10px; border-top: 2px solid #dc1e32; border-right: 2px solid #dc1e32; }
+  .corner--bl { bottom: 10px; left: 10px; border-bottom: 2px solid #dc1e32; border-left: 2px solid #dc1e32; }
+  .corner--br { bottom: 10px; right: 10px; border-bottom: 2px solid #dc1e32; border-right: 2px solid #dc1e32; }
+
+  /* ---- Scan-line texture (subtle) ---- */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.03) 3px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  /* ---- Print support ---- */
+  @media print {
+    body {
+      background: none;
+      min-height: auto;
+    }
+    .badge {
+      box-shadow: none;
+      border: 1px solid #333;
+    }
+    @page {
+      size: 4in 6in;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="badge">
+  <!-- Photo split -->
+  <div class="photo-left"></div>
+  <div class="photo-right"></div>
+  <div class="blend-seam"></div>
+  <div class="accent-line"></div>
+
+  <!-- Readability overlays -->
+  <div class="overlay-top"></div>
+  <div class="overlay-bottom"></div>
+
+  <!-- Corner accents -->
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
+
+  <!-- Text content -->
+  <div class="content">
+    <div class="top-section">
+      <div class="org-badge-tag">Organization Team</div>
+      <div class="event-label">Enicarthage Presents</div>
+      <div class="event-title">
+        ROBOTS <span class="version">8.0</span>
+      </div>
+      <div class="edition-tag">8th Edition &mdash; Robotics Competition</div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="member-info">
+        <div class="member-name-placeholder">&nbsp;</div>
+      </div>
+      <div class="bottom-branding">
+        <div class="decorative-bar"></div>
+        <div class="enicar-logo-text">Enicarthage</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Texture -->
+  <div class="scanlines"></div>
+</div>
+
+</body>
+</html>
